@@ -1,0 +1,203 @@
+.product-form-card,
+.product-table-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.product-form {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-form .form-group {
+  margin: 0;
+}
+
+.product-form .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.product-form input,
+.product-form select,
+.product-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+}
+
+.product-form input:focus,
+.product-form select:focus,
+.product-form textarea:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 14%);
+}
+
+.product-form textarea {
+  resize: vertical;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+.product-statistics {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.product-statistics article {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.product-statistics span {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+}
+
+.product-statistics strong {
+  font-size: 28px;
+}
+
+.product-toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.product-toolbar input {
+  flex: 1;
+}
+
+.product-toolbar input,
+.product-toolbar select {
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.product-table th {
+  color: #475569;
+  background: #f8fafc;
+  font-size: 14px;
+}
+
+.product-table td small {
+  display: block;
+  max-width: 250px;
+  margin-top: 5px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-thumbnail,
+.product-image-empty {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+}
+
+.product-thumbnail {
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+.product-image-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: #f1f5f9;
+  font-size: 11px;
+  text-align: center;
+}
+
+.product-status,
+.stock {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-active,
+.stock-normal {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.product-inactive {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.stock-low {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.stock-empty {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+@media (max-width: 1000px) {
+  .product-statistics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .product-form,
+  .product-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form .form-group-full {
+    grid-column: auto;
+  }
+
+  .product-toolbar {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,260 @@
+.order-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.order-statistics {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.order-statistics article {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.order-statistics span {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+}
+
+.order-statistics strong {
+  font-size: 28px;
+}
+
+.order-toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.order-toolbar input {
+  flex: 1;
+}
+
+.order-toolbar input,
+.order-toolbar select {
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-table th,
+.order-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.order-table th {
+  color: #475569;
+  background: #f8fafc;
+}
+
+.order-table td small {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+}
+
+.order-status,
+.payment-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-pending,
+.payment-unpaid {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-confirmed {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
+.status-shipping {
+  color: #6b21a8;
+  background: #f3e8ff;
+}
+
+.status-completed,
+.payment-paid {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-cancelled,
+.payment-refunded {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.order-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 55%);
+}
+
+.order-modal {
+  width: min(850px, 100%);
+  max-height: 90vh;
+  padding: 24px;
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+}
+
+.order-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.order-modal-header h2 {
+  margin: 0 0 10px;
+}
+
+.order-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.order-detail-grid div {
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.order-detail-grid span {
+  display: block;
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.order-detail-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.order-items {
+  margin-bottom: 24px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.order-item img,
+.order-item-image {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+}
+
+.order-item img {
+  object-fit: cover;
+}
+
+.order-item-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.order-item-info {
+  flex: 1;
+}
+
+.order-item-info span {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+}
+
+.order-summary {
+  margin-left: auto;
+  max-width: 380px;
+}
+
+.order-summary div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.order-summary .order-total {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px solid #e2e8f0;
+  font-size: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .order-statistics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .order-statistics,
+  .order-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-detail-grid .full-width {
+    grid-column: auto;
+  }
+
+  .order-toolbar {
+    flex-direction: column;
+  }
+
+  .order-item {
+    align-items: flex-start;
+  }
+}

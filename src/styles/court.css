@@ -1,0 +1,231 @@
+.primary-button,
+.secondary-button,
+.edit-button,
+.delete-button,
+.close-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary-button {
+  padding: 11px 18px;
+  border-radius: 8px;
+  color: white;
+  background: #0f766e;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #115e59;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.secondary-button {
+  padding: 10px 17px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  background: white;
+  font-weight: 600;
+}
+
+.alert {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 8px;
+}
+
+.alert-error {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+.alert-success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+.court-form-card,
+.court-table-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.form-card-header,
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.form-card-header h2,
+.table-header h2 {
+  margin: 0;
+}
+
+.table-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+.close-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #475569;
+  background: #f1f5f9;
+  font-size: 24px;
+}
+
+.court-form {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.court-form .form-group {
+  margin: 0;
+}
+
+.court-form .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.court-form input,
+.court-form select,
+.court-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+}
+
+.court-form textarea {
+  resize: vertical;
+}
+
+.court-form input:focus,
+.court-form select:focus,
+.court-form textarea:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 14%);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.court-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.court-table th,
+.court-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.court-table th {
+  color: #475569;
+  background: #f8fafc;
+  font-size: 14px;
+}
+
+.court-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table-message {
+  padding: 50px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.court-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.court-status-available,
+.court-status-active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.court-status-maintenance {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.court-status-unavailable,
+.court-status-inactive {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button,
+.delete-button {
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.edit-button {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.delete-button {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+@media (max-width: 720px) {
+  .court-form {
+    grid-template-columns: 1fr;
+  }
+
+  .court-form .form-group-full {
+    grid-column: auto;
+  }
+
+  .form-card-header,
+  .table-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

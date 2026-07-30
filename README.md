@@ -1,16 +1,75 @@
-# React + Vite
+# Sport Booking Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trang quản trị React cho hệ thống đặt sân và bán sản phẩm thể thao.
 
-Currently, two official plugins are available:
+## Yêu cầu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 trở lên
+- Backend Django đang chạy
+- Tài khoản có role `admin` hoặc `staff`
 
-## React Compiler
+## Cài đặt
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Cài đặt thư viện:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tạo file `.env` từ `.env.example`:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+Chạy môi trường phát triển:
+
+```bash
+npm run dev
+```
+
+Ứng dụng mặc định chạy tại:
+
+```text
+http://localhost:5173
+```
+
+Backend mặc định chạy tại:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Kiểm tra
+
+Kiểm tra ESLint:
+
+```bash
+npm run lint
+```
+
+Kiểm tra production build:
+
+```bash
+npm run build
+```
+
+## Chức năng hiện có
+
+- Đăng nhập và giới hạn quyền admin/staff
+- Dashboard tổng quan
+- Quản lý sân
+- Quản lý đặt sân
+- Quản lý sản phẩm
+- Quản lý đơn hàng
+
+Các màn quản lý người dùng, voucher và đánh giá sẽ được hoàn thiện ở các nhánh tiếp theo.
+
+## Quy trình Git
+
+- `main`: phiên bản hoàn thiện và ổn định
+- `develop`: nhánh tích hợp các chức năng
+- `feature/*`: phát triển chức năng mới
+- `fix/*`: sửa lỗi và đồng bộ API
+
+Không push trực tiếp code đang phát triển vào `main`.

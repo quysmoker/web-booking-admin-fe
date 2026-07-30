@@ -1,8 +1,12 @@
 import axios from "axios";
 
 const axiosClient = axios.create({
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL:
+        import.meta.env.VITE_API_URL ||
+        "http://127.0.0.1:8000/api",
+
     timeout: 15000,
+
     headers: {
         "Content-Type": "application/json",
     },
@@ -10,10 +14,14 @@ const axiosClient = axios.create({
 
 axiosClient.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem("access_token");
+        const token = localStorage.getItem(
+            "access_token",
+        );
 
         if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
+            config.headers.Authorization = (
+                `Bearer ${token}`
+            );
         }
 
         return config;
@@ -23,16 +31,17 @@ axiosClient.interceptors.request.use(
 
 axiosClient.interceptors.response.use(
     (response) => response,
+
     (error) => {
         if (error.response?.status === 401) {
-            localStorage.removeItem("access_token");
+            localStorage.removeItem(
+                "access_token",
+            );
             localStorage.removeItem("user");
         }
 
         return Promise.reject(error);
     },
 );
-
-console.log("API URL:", import.meta.env.VITE_API_URL);
 
 export default axiosClient;

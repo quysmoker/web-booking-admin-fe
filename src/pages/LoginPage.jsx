@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import {
+    Navigate,
+    useNavigate,
+} from "react-router-dom";
 
 import authService from "../services/authService";
+
 
 function LoginPage() {
     const navigate = useNavigate();
@@ -15,7 +19,12 @@ function LoginPage() {
     const [loading, setLoading] = useState(false);
 
     if (authService.isAuthenticated()) {
-        return <Navigate to="/dashboard" replace />;
+        return (
+            <Navigate
+                to="/dashboard"
+                replace
+            />
+        );
     }
 
     const handleChange = (event) => {
@@ -48,8 +57,9 @@ function LoginPage() {
                 data.data?.token;
 
             if (!token) {
-                console.log("Phản hồi đăng nhập:", data);
-                throw new Error("Backend không trả về JWT token");
+                throw new Error(
+                    "Backend không trả về JWT token",
+                );
             }
 
             const user =
@@ -58,19 +68,43 @@ function LoginPage() {
                     email: formData.email.trim(),
                 };
 
-            localStorage.setItem("access_token", token);
-            localStorage.setItem("user", JSON.stringify(user));
+            const allowedRoles = [
+                "admin",
+                "staff",
+            ];
 
-            navigate("/dashboard", { replace: true });
+            if (!allowedRoles.includes(user.role)) {
+                authService.logout();
+
+                throw new Error(
+                    "Tài khoản không có quyền "
+                    + "truy cập trang quản trị",
+                );
+            }
+
+            localStorage.setItem(
+                "access_token",
+                token,
+            );
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(user),
+            );
+
+            navigate(
+                "/dashboard",
+                { replace: true },
+            );
         } catch (err) {
-            console.error("Lỗi đăng nhập:", err);
+            authService.logout();
 
             setError(
-                err.response?.data?.message ||
-                err.response?.data?.detail ||
-                err.response?.data?.error ||
-                err.message ||
-                "Email hoặc mật khẩu không chính xác",
+                err.response?.data?.message
+                || err.response?.data?.detail
+                || err.response?.data?.error
+                || err.message
+                || "Email hoặc mật khẩu không chính xác",
             );
         } finally {
             setLoading(false);
@@ -81,13 +115,20 @@ function LoginPage() {
         <div className="login-page">
             <div className="login-card">
                 <div className="login-heading">
-                    <h1>Đăng nhập quản trị</h1>
-                    <p>Sport Booking Management System</p>
+                    <h1>
+                        Đăng nhập quản trị
+                    </h1>
+
+                    <p>
+                        Sport Booking Management System
+                    </p>
                 </div>
 
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label htmlFor="email">Email</label>
+                        <label htmlFor="email">
+                            Email
+                        </label>
 
                         <input
                             id="email"
@@ -102,7 +143,9 @@ function LoginPage() {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password">Mật khẩu</label>
+                        <label htmlFor="password">
+                            Mật khẩu
+                        </label>
 
                         <input
                             id="password"
@@ -116,14 +159,20 @@ function LoginPage() {
                         />
                     </div>
 
-                    {error && <div className="form-error">{error}</div>}
+                    {error && (
+                        <div className="form-error">
+                            {error}
+                        </div>
+                    )}
 
                     <button
                         className="login-button"
                         type="submit"
                         disabled={loading}
                     >
-                        {loading ? "Đang đăng nhập..." : "Đăng nhập"}
+                        {loading
+                            ? "Đang đăng nhập..."
+                            : "Đăng nhập"}
                     </button>
                 </form>
             </div>

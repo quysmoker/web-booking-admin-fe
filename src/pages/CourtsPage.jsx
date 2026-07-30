@@ -4,7 +4,7 @@ import courtService from "../services/courtService";
 
 const initialForm = {
     name: "",
-    address: "",
+    location: "",
     sport_type: "pickleball",
     price_per_hour: "",
     status: "available",
@@ -51,7 +51,14 @@ function CourtsPage() {
     }, []);
 
     useEffect(() => {
-        loadCourts();
+        const timeoutId = window.setTimeout(
+            loadCourts,
+            0,
+        );
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
     }, [loadCourts]);
 
     const handleChange = (event) => {
@@ -84,8 +91,13 @@ function CourtsPage() {
 
         setFormData({
             name: court.name || "",
-            address: court.address || "",
-            sport_type: court.sport_type || "pickleball",
+            location:
+                court.location ||
+                court.address ||
+                "",
+            sport_type:
+                court.sport_type ||
+                "pickleball",
             price_per_hour:
                 court.price_per_hour ??
                 court.hourly_price ??
@@ -272,14 +284,16 @@ function CourtsPage() {
                         </div>
 
                         <div className="form-group form-group-full">
-                            <label htmlFor="address">Địa chỉ</label>
+                            <label htmlFor="location">
+                                Địa chỉ
+                            </label>
 
                             <input
-                                id="address"
-                                name="address"
+                                id="location"
+                                name="location"
                                 type="text"
                                 placeholder="Nhập địa chỉ sân"
-                                value={formData.address}
+                                value={formData.location}
                                 onChange={handleChange}
                                 required
                             />
@@ -424,7 +438,11 @@ function CourtsPage() {
                                                     "—"}
                                             </td>
 
-                                            <td>{court.address || "—"}</td>
+                                            <td>
+                                                {court.location ||
+                                                    court.address ||
+                                                    "—"}
+                                            </td>
 
                                             <td>
                                                 {formatPrice(

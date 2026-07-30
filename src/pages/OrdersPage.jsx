@@ -74,7 +74,14 @@ function OrdersPage() {
     }, [statusFilter]);
 
     useEffect(() => {
-        loadOrders();
+        const timeoutId = window.setTimeout(
+            loadOrders,
+            0,
+        );
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
     }, [loadOrders]);
 
     const filteredOrders = useMemo(() => {

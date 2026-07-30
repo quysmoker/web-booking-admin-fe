@@ -49,7 +49,14 @@ function DashboardPage() {
     }, []);
 
     useEffect(() => {
-        loadDashboard();
+        const timeoutId = window.setTimeout(
+            loadDashboard,
+            0,
+        );
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
     }, [loadDashboard]);
 
     const formatPrice = (value) => {
@@ -76,8 +83,12 @@ function DashboardPage() {
         }).format(date);
     };
 
-    const monthlyStatistics =
-        dashboard?.monthly_statistics || [];
+    const monthlyStatistics = useMemo(
+        () => (
+            dashboard?.monthly_statistics || []
+        ),
+        [dashboard],
+    );
 
     const maxRevenue = useMemo(() => {
         const values = monthlyStatistics.map(

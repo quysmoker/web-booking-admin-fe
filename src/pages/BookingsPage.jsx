@@ -43,7 +43,14 @@ function BookingsPage() {
     }, []);
 
     useEffect(() => {
-        loadBookings();
+        const timeoutId = window.setTimeout(
+            loadBookings,
+            0,
+        );
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
     }, [loadBookings]);
 
     const filteredBookings = useMemo(() => {
@@ -353,7 +360,7 @@ function BookingsPage() {
                         <option value="all">Tất cả trạng thái</option>
                         <option value="pending">Chờ xác nhận</option>
                         <option value="confirmed">Đã xác nhận</option>
-                        <option value="paid">Đã thanh toán</option>
+
                         <option value="completed">Hoàn thành</option>
                         <option value="cancelled">Đã hủy</option>
                     </select>

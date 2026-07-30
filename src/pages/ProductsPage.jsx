@@ -73,7 +73,14 @@ function ProductsPage() {
     }, []);
 
     useEffect(() => {
-        loadProducts();
+        const timeoutId = window.setTimeout(
+            loadProducts,
+            0,
+        );
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
     }, [loadProducts]);
 
     const filteredProducts = useMemo(() => {

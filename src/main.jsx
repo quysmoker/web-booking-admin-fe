@@ -9,6 +9,7 @@ import "./styles/court.css";
 import "./styles/dashboard.css";
 import "./styles/notification.css";
 import "./styles/order.css";
+import "./styles/payment.css";
 import "./styles/product.css";
 import "./styles/review.css";
 import "./styles/user.css";

@@ -13,6 +13,7 @@ import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import OrdersPage from "./pages/OrdersPage";
+import PaymentsPage from "./pages/PaymentsPage";
 import ProductsPage from "./pages/ProductsPage";
 import ReviewsPage from "./pages/ReviewsPage";
 import UsersPage from "./pages/UsersPage";
@@ -57,7 +58,10 @@ function App() {
             <Route path="/products" element={<ProductsPage />} />
 
             <Route path="/orders" element={<OrdersPage />} />
-
+            <Route
+              path="/payments"
+              element={<PaymentsPage />}
+            />
             <Route
               path="/users"
               element={<UsersPage />}
@@ -75,6 +79,7 @@ function App() {
               path="/notifications"
               element={<NotificationsPage />}
             />
+
           </Route>
         </Route>
 

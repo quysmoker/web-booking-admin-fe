@@ -14,6 +14,8 @@ import LoginPage from "./pages/LoginPage";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
 import UsersPage from "./pages/UsersPage";
+import VouchersPage from "./pages/VouchersPage";
+
 
 function PlaceholderPage({ title }) {
   return (
@@ -61,7 +63,7 @@ function App() {
             />
             <Route
               path="/vouchers"
-              element={<PlaceholderPage title="Quản lý voucher" />}
+              element={<VouchersPage />}
             />
 
             <Route

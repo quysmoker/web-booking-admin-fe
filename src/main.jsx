@@ -11,6 +11,7 @@ import "./styles/notification.css";
 import "./styles/order.css";
 import "./styles/payment.css";
 import "./styles/product.css";
+import "./styles/report.css";
 import "./styles/review.css";
 import "./styles/user.css";
 import "./styles/voucher.css";

@@ -29,6 +29,7 @@ function AdminLayout() {
                     <NavLink to="/reviews">Đánh giá</NavLink>
                     <NavLink to="/notifications">Thông báo</NavLink>
                     <NavLink to="/payments">Thanh toán</NavLink>
+                    <NavLink to="/reports">Báo cáo</NavLink>
                 </nav>
             </aside>
 

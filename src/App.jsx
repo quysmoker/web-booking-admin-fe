@@ -15,26 +15,12 @@ import NotificationsPage from "./pages/NotificationsPage";
 import OrdersPage from "./pages/OrdersPage";
 import PaymentsPage from "./pages/PaymentsPage";
 import ProductsPage from "./pages/ProductsPage";
+import ReportsPage from "./pages/ReportsPage";
 import ReviewsPage from "./pages/ReviewsPage";
 import UsersPage from "./pages/UsersPage";
 import VouchersPage from "./pages/VouchersPage";
 
-// function PlaceholderPage({ title }) {
-//   return (
-//     <section>
-//       <div className="page-header">
-//         <div>
-//           <h1>{title}</h1>
-//           <p>Chức năng đang được xây dựng.</p>
-//         </div>
-//       </div>
 
-//       <div className="dashboard-section">
-//         Chưa có dữ liệu.
-//       </div>
-//     </section>
-//   );
-// }
 
 function App() {
   return (
@@ -50,7 +36,10 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
-
+            <Route
+              path="/reports"
+              element={<ReportsPage />}
+            />
             <Route path="/courts" element={<CourtsPage />} />
 
             <Route path="/bookings" element={<BookingsPage />} />

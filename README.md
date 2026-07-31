@@ -67,6 +67,7 @@ npm run build
 - Quản lý, tìm kiếm và kiểm duyệt đánh giá
 - Gửi và quản lý thông báo theo người dùng hoặc vai trò
 - Quản lý giao dịch, xác nhận thanh toán và hoàn tiền
+- Báo cáo theo khoảng ngày, thống kê top và xuất CSV
 
 Màn đánh giá sẽ được hoàn thiện ở nhánh tiếp theo.
 

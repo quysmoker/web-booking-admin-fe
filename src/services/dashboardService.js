@@ -8,6 +8,15 @@ const dashboardService = {
 
         return response.data;
     },
+
+    getReport: async (params = {}) => {
+        const response = await axiosClient.get(
+            "/dashboard/reports/",
+            { params },
+        );
+
+        return response.data;
+    },
 };
 
 export default dashboardService;

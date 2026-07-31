@@ -27,6 +27,7 @@ function AdminLayout() {
                     <NavLink to="/users">Người dùng</NavLink>
                     <NavLink to="/vouchers">Voucher</NavLink>
                     <NavLink to="/reviews">Đánh giá</NavLink>
+                    <NavLink to="/notifications">Thông báo</NavLink>
                 </nav>
             </aside>
 

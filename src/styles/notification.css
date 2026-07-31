@@ -1,0 +1,196 @@
+.notification-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.notification-statistics article,
+.notification-form-card,
+.notification-table-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.notification-statistics span {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+}
+
+.notification-statistics strong {
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.notification-form-card,
+.notification-table-card {
+  margin-bottom: 24px;
+}
+
+.notification-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.notification-form .form-group {
+  margin: 0;
+}
+
+.notification-form .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.notification-form input,
+.notification-form select,
+.notification-form textarea,
+.notification-toolbar input,
+.notification-toolbar select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #1f2937;
+  background: white;
+  outline: none;
+}
+
+.notification-form textarea {
+  resize: vertical;
+}
+
+.notification-form small {
+  color: #64748b;
+}
+
+.notification-form input:focus,
+.notification-form select:focus,
+.notification-form textarea:focus,
+.notification-toolbar input:focus,
+.notification-toolbar select:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 14%);
+}
+
+.notification-toolbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 160px 150px 170px auto;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.notification-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.notification-table th,
+.notification-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.notification-table th {
+  color: #475569;
+  background: #f8fafc;
+  font-size: 14px;
+}
+
+.notification-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.notification-recipient,
+.notification-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.notification-recipient small,
+.notification-content small {
+  color: #64748b;
+}
+
+.notification-content {
+  max-width: 320px;
+}
+
+.notification-content small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-type,
+.read-status,
+.notification-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notification-type-system {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.notification-type-booking {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.notification-type-order,
+.notification-type-payment {
+  color: #6b21a8;
+  background: #f3e8ff;
+}
+
+.notification-type-voucher,
+.notification-type-review {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.read-status-read,
+.notification-status-active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.read-status-unread {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.notification-status-inactive {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+@media (max-width: 1200px) {
+  .notification-statistics,
+  .notification-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .notification-statistics,
+  .notification-form,
+  .notification-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-form .form-group-full {
+    grid-column: auto;
+  }
+}

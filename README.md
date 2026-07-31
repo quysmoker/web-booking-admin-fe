@@ -65,6 +65,7 @@ npm run build
 - Quản lý người dùng và phân quyền
 - Quản lý voucher và trạng thái áp dụng
 - Quản lý, tìm kiếm và kiểm duyệt đánh giá
+- Gửi và quản lý thông báo theo người dùng hoặc vai trò
 
 Màn đánh giá sẽ được hoàn thiện ở nhánh tiếp theo.
 

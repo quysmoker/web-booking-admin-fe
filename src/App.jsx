@@ -11,6 +11,7 @@ import BookingsPage from "./pages/BookingsPage";
 import CourtsPage from "./pages/CourtsPage";
 import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
+import NotificationsPage from "./pages/NotificationsPage";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
 import ReviewsPage from "./pages/ReviewsPage";
@@ -69,6 +70,10 @@ function App() {
             <Route
               path="/reviews"
               element={<ReviewsPage />}
+            />
+            <Route
+              path="/notifications"
+              element={<NotificationsPage />}
             />
           </Route>
         </Route>

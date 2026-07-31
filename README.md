@@ -62,8 +62,9 @@ npm run build
 - Quản lý đặt sân
 - Quản lý sản phẩm
 - Quản lý đơn hàng
+- Quản lý người dùng và phân quyền
 
-Các màn quản lý người dùng, voucher và đánh giá sẽ được hoàn thiện ở các nhánh tiếp theo.
+Các màn voucher và đánh giá sẽ được hoàn thiện ở các nhánh tiếp theo.
 
 ## Quy trình Git
 

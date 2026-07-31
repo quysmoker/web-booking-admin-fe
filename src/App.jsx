@@ -13,26 +13,26 @@ import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
+import ReviewsPage from "./pages/ReviewsPage";
 import UsersPage from "./pages/UsersPage";
 import VouchersPage from "./pages/VouchersPage";
 
+// function PlaceholderPage({ title }) {
+//   return (
+//     <section>
+//       <div className="page-header">
+//         <div>
+//           <h1>{title}</h1>
+//           <p>Chức năng đang được xây dựng.</p>
+//         </div>
+//       </div>
 
-function PlaceholderPage({ title }) {
-  return (
-    <section>
-      <div className="page-header">
-        <div>
-          <h1>{title}</h1>
-          <p>Chức năng đang được xây dựng.</p>
-        </div>
-      </div>
-
-      <div className="dashboard-section">
-        Chưa có dữ liệu.
-      </div>
-    </section>
-  );
-}
+//       <div className="dashboard-section">
+//         Chưa có dữ liệu.
+//       </div>
+//     </section>
+//   );
+// }
 
 function App() {
   return (
@@ -68,7 +68,7 @@ function App() {
 
             <Route
               path="/reviews"
-              element={<PlaceholderPage title="Quản lý đánh giá" />}
+              element={<ReviewsPage />}
             />
           </Route>
         </Route>

@@ -64,6 +64,7 @@ npm run build
 - Quản lý đơn hàng
 - Quản lý người dùng và phân quyền
 - Quản lý voucher và trạng thái áp dụng
+- Quản lý, tìm kiếm và kiểm duyệt đánh giá
 
 Màn đánh giá sẽ được hoàn thiện ở nhánh tiếp theo.
 
